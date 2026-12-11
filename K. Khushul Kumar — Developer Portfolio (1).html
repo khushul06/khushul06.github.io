@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>K. Khushul Kumar | CSE Developer Portfolio</title>
+
+  <!-- Google Fonts: Space Grotesk, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            void: '#090a0f',
+            surface: '#111420',
+            neonCyan: '#00f5d4',
+            neonPurple: '#9b5de5',
+            neonPink: '#ff007f',
+          },
+          boxShadow: {
+            'neon-cyan': '0 0 20px rgba(0, 245, 212, 0.35)',
+            'neon-purple': '0 0 22px rgba(155, 93, 229, 0.35)',
+            'neon-pink': '0 0 20px rgba(255, 0, 127, 0.35)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom Neon Grid Background & Glassmorphism */
+    body {
+      background-color: #090a0f;
+      color: #e2e8f0;
+      overflow-x: hidden;
+    }
+
+    .cyber-grid {
+      background-size: 42px 42px;
+      background-image: 
+        linear-gradient(to right, rgba(0, 245, 212, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(155, 93, 229, 0.045) 1px, transparent 1px);
+    }
+
+    .glass-card {
+      background: rgba(17, 20, 32, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(0, 245, 212, 0.45);
+      box-shadow: 0 10px 30px -10px rgba(0, 245, 212, 0.25);
+    }
+
+    .glass-card-purple:hover {
+      border-color: rgba(155, 93, 229, 0.55);
+      box-shadow: 0 10px 30px -10px rgba(155, 93, 229, 0.28);
+    }
+
+    .neon-text-gradient {
+      background: linear-gradient(135deg, #00f5d4 0%, #9b5de5 55%, #ff007f 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .neon-border-btn {
+      position: relative;
+      background: linear-gradient(135deg, rgba(0, 245, 212, 0.14), rgba(155, 93, 229, 0.14));
+      border: 1px solid rgba(0, 245, 212, 0.5);
+      transition: all 0.25s ease;
+    }
+
+    .neon-border-btn:hover {
+      background: linear-gradient(135deg, rgba(0, 245, 212, 0.25), rgba(155, 93, 229, 0.25));
+      box-shadow: 0 0 22px rgba(0, 245, 212, 0.4);
+      border-color: #00f5d4;
+    }
+
+    /* Blinking Terminal Cursor */
+    .cursor-blink {
+      display: inline-block;
+      width: 2px;
+      height: 1.15em;
+      background-color: #00f5d4;
+      margin-left: 3px;
+      vertical-align: middle;
+      animation: blink 1s step-end infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* Scroll Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090a0f;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1f2438;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #00f5d4;
+    }
+  </style>
+</head>
+<body class="cyber-grid antialiased selection:bg-neonCyan selection:text-void">
+
+  <!-- Ambient Background Neon Orbs -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden -z-10">
+    <div class="absolute -top-32 -left-32 w-96 h-96 bg-neonCyan/10 rounded-full blur-[120px]"></div>
+    <div class="absolute top-1/3 -right-32 w-96 h-96 bg-neonPurple/15 rounded-full blur-[130px]"></div>
+    <div class="absolute bottom-0 left-1/3 w-80 h-80 bg-neonPink/10 rounded-full blur-[120px]"></div>
+  </div>
+
+  <!-- Navigation Header -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-void/80 backdrop-blur-xl">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-neonCyan to-neonPurple p-[1.5px] shadow-neon-cyan">
+          <div class="w-full h-full bg-void rounded-[10px] flex items-center justify-center font-mono font-bold text-neonCyan text-sm group-hover:text-white transition">
+            &lt;K/&gt;
+          </div>
+        </div>
+        <span class="font-display font-bold text-lg tracking-tight text-white">
+          khushul<span class="text-neonCyan">.dev</span>
+        </span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="#about" class="hover:text-neonCyan transition">About</a>
+        <a href="#skills" class="hover:text-neonCyan transition">Skills</a>
+        <a href="#projects" class="hover:text-neonCyan transition">Projects</a>
+        <a href="#journey" class="hover:text-neonCyan transition">Journey</a>
+        <a href="#contact" class="hover:text-neonCyan transition">Contact</a>
+      </nav>
+
+      <!-- Action Buttons -->
+      <div class="hidden sm:flex items-center gap-3">
+        <button onclick="copyEmail()" class="px-3.5 py-2 rounded-xl text-xs font-mono bg-white/5 hover:bg-white/10 border border-white/10 hover:border-neonCyan/50 text-slate-200 transition flex items-center gap-2">
+          <i class="fa-regular fa-copy text-neonCyan"></i>
+          <span>Copy Email</span>
+        </button>
+        <button onclick="openResumeModal()" class="px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-neonCyan text-void hover:bg-white transition shadow-neon-cyan flex items-center gap-1.5">
+          <i class="fa-solid fa-file-code"></i>
+          <span>Resume</span>
+        </button>
+      </div>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="mobileMenuBtn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl bg-white/5 border border-white/10 text-slate-200 hover:text-neonCyan">
+        <i class="fa-solid fa-bars text-lg"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-white/10 bg-surface/95 backdrop-blur-xl px-4 py-4 space-y-3">
+      <a href="#about" class="block py-2 px-3 rounded-lg text-slate-200 hover:bg-white/5 hover:text-neonCyan">About</a>
+      <a href="#skills" class="block py-2 px-3 rounded-lg text-slate-200 hover:bg-white/5 hover:text-neonCyan">Skills</a>
+      <a href="#projects" class="block py-2 px-3 rounded-lg text-slate-200 hover:bg-white/5 hover:text-neonCyan">Projects</a>
+      <a href="#journey" class="block py-2 px-3 rounded-lg text-slate-200 hover:bg-white/5 hover:text-neonCyan">Journey</a>
+      <a href="#contact" class="block py-2 px-3 rounded-lg text-slate-200 hover:bg-white/5 hover:text-neonCyan">Contact</a>
+      <div class="pt-2 flex gap-2">
+        <button onclick="copyEmail()" class="flex-1 py-2.5 rounded-xl text-xs font-mono bg-white/5 border border-white/10 text-slate-200">
+          Copy Email
+        </button>
+        <button onclick="openResumeModal()" class="flex-1 py-2.5 rounded-xl text-xs font-mono font-semibold bg-neonCyan text-void">
+          View Resume
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- 1. HERO SECTION -->
+    <section class="pt-14 pb-20 md:pt-24 md:pb-28 flex flex-col lg:flex-row items-center gap-12">
+      <div class="flex-1 text-center lg:text-left">
+        <!-- Status Badge -->
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-neonCyan/10 border border-neonCyan/30 text-neonCyan font-mono text-xs mb-6">
+          <span class="relative flex h-2.5 w-2.5">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-neonCyan opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-neonCyan"></span>
+          </span>
+          <span>Open to Internships &amp; Hackathons</span>
+        </div>
+
+        <!-- Headline -->
+        <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-white leading-tight mb-4">
+          Hi, I'm <span class="neon-text-gradient">K. Khushul Kumar</span>
+        </h1>
+
+        <!-- Dynamic Typing Subtitle -->
+        <div class="font-mono text-sm sm:text-base md:text-lg text-neonCyan mb-5 min-h-[28px]">
+          <span class="text-slate-400">&gt; </span><span id="typingText"></span><span class="cursor-blink"></span>
+        </div>
+
+        <!-- Bio Description -->
+        <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed mb-8">
+          2nd-year B.Tech Computer Science &amp; Engineering student at <span class="text-white font-medium">St. Martin's Engineering College, Hyderabad</span>. Passionate about building practical web applications, Android productivity tools, and database-driven systems while exploring Machine Learning &amp; Data Visualization.
+        </p>
+
+        <!-- Primary CTA Buttons -->
+        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4">
+          <a href="#projects" class="px-6 py-3.5 rounded-xl font-display font-semibold text-void bg-neonCyan hover:bg-white transition shadow-neon-cyan flex items-center gap-2">
+            <span>View Projects</span>
+            <i class="fa-solid fa-arrow-down text-sm"></i>
+          </a>
+
+          <a href="https://github.com/khushul06" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-xl font-mono text-sm font-medium text-white neon-border-btn flex items-center gap-2.5">
+            <i class="fa-brands fa-github text-lg text-neonCyan"></i>
+            <span>GitHub (@khushul06)</span>
+          </a>
+
+          <a href="https://www.linkedin.com/in/khushul-kumar-046a6b37b?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" class="px-5 py-3.5 rounded-xl font-mono text-sm font-medium text-white bg-neonPurple/15 hover:bg-neonPurple/25 border border-neonPurple/50 hover:border-neonPurple transition shadow-neon-purple flex items-center gap-2.5">
+            <i class="fa-brands fa-linkedin-in text-lg text-neonPurple"></i>
+            <span>LinkedIn</span>
+          </a>
+
+          <a href="https://www.instagram.com/Khushul_07" target="_blank" rel="noopener noreferrer" class="px-5 py-3.5 rounded-xl font-mono text-sm font-medium text-white bg-neonPink/15 hover:bg-neonPink/25 border border-neonPink/50 hover:border-neonPink transition shadow-neon-pink flex items-center gap-2.5">
+            <i class="fa-brands fa-instagram text-lg text-neonPink"></i>
+            <span>Instagram</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. TECHNICAL SKILLS SECTION -->
+    <section id="skills" class="py-16 border-t border-white/10 reveal">
+      <div class="flex items-center gap-3 mb-8">
+        <span class="font-mono text-neonCyan text-sm">02.</span>
+        <h2 class="font-display font-bold text-2xl sm:text-3xl text-white">Technical Arsenal</h2>
+        <div class="h-[1px] flex-1 bg-gradient-to-r from-neonPurple/40 to-transparent"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Category 1: Languages -->
+        <div class="glass-card rounded-2xl p-6">
+          <div class="w-11 h-11 rounded-xl bg-neonCyan/10 border border-neonCyan/30 flex items-center justify-center text-neonCyan mb-4">
+            <i class="fa-solid fa-terminal text-lg"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg text-white mb-1">Languages</h3>
+          <p class="text-xs text-slate-400 mb-5">Core programming &amp; analytical querying</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-neonCyan/10 text-neonCyan border border-neonCyan/30">C</span>
+            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-neonCyan/10 text-neonCyan border border-neonCyan/30">Java</span>
+            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-neonCyan/10 text-neonCyan border border-neonCyan/30">Python</span>
+            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-neonCyan/10 text-neonCyan border border-neonCyan/30">JavaScript (ES6+)</span>
+            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-neonCyan/10 text-neonCyan border border-neonCyan/30">SQL</span>
+            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-neonCyan/10 text-neonCyan border border-neonCyan/30">R</span>
+          </div>
+        </div>
+
+        <!-- Category 2: Web & App Dev -->
+        <div class="glass-card glass-card-purple rounded-2xl p-6">
+          <div class="w-11 h-11 rounded-xl bg-neonPurple/10 border border-neonPurple/30 flex items-center justify-center text-neonPurple mb-4">
+            <i class="fa-solid fa-layer-group text-lg"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg text-white mb-1">Web &amp; App Dev</h3>
+          <p class="text-xs text-slate-400 mb-5">Responsive interfaces &amp; mobile packaging</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-neonPurple/10 text-purple-300 border border-neonPurple/30">HTML5</span>
+            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-neonPurple/10 text-purple-300 border border-neonPurple/30">CSS3</span>
+            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-neonPurple/10 text-purple-300 border border-neonPurple/30">React</span>
+            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-neonPurple/10 text-purple-300 border border-neonPurple/30">Tailwind CSS</span>
+            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-neonPurple/10 text-purple-300 border border-neonPurple/30">Android APK Packaging</span>
+          </div>
+        </div>
+
+        <!-- Category 3: Databases & CS Core -->
+        <div class="glass-card rounded-2xl p-6">
+          <div class="w-11 h-11 rounded-xl bg-neonPink/10 border border-neonPink/30 flex items-center justify-center text-neonPink mb-4">
+            <i class="fa-solid fa-database text-lg"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg text-white mb-1">Databases &amp; Tools</h3>
+          <p class="text-xs text-slate-400 mb-5">Data management, BI &amp; CS fundamentals</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-neonPink/10 text-pink-300 border border-neonPink/30">DBMS / MySQL</span>
+            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-neonPink/10 text-pink-300 border border-neonPink/30">Git &amp; GitHub</span>
+            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-neonPink/10 text-pink-300 border border-neonPink/30">Power BI</span>
+            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-neonPink/10 text-pink-300 border border-neonPink/30">Operating Systems</span>
+            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-neonPink/10 text-pink-300 border border-neonPink/30">Computer Networks</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. FEATURED PROJECTS SECTION -->
+    <section id="projects" class="py-16 border-t border-white/10 reveal">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+        <div class="flex items-center gap-3 flex-1">
+          <span class="font-mono text-neonCyan text-sm">03.</span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-white">Featured Projects</h2>
+          <div class="h-[1px] flex-1 bg-gradient-to-r from-neonCyan/40 to-transparent"></div>
+        </div>
+
+        <!-- Category Filter Buttons -->
+        <div class="flex flex-wrap gap-2 font-mono text-xs">
+          <button onclick="filterProjects('all')" class="filter-btn active px-3 py-1.5 rounded-lg bg-neonCyan text-void font-semibold transition" data-filter="all">All</button>
+          <button onclick="filterProjects('web')" class="filter-btn px-3 py-1.5 rounded-lg bg-white/5 text-slate-300 hover:text-white border border-white/10 transition" data-filter="web">Web / React</button>
+          <button onclick="filterProjects('android')" class="filter-btn px-3 py-1.5 rounded-lg bg-white/5 text-slate-300 hover:text-white border border-white/10 transition" data-filter="android">Android / App</button>
+          <button onclick="filterProjects('dbms')" class="filter-btn px-3 py-1.5 rounded-lg bg-white/5 text-slate-300 hover:text-white border border-white/10 transition" data-filter="dbms">DBMS</button>
+        </div>
+      </div>
+
+      <!-- Projects Grid -->
+      <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- Project 1 -->
+        <article class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-category="android web">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-11 h-11 rounded-xl bg-neonCyan/10 border border-neonCyan/30 flex items-center justify-center text-neonCyan">
+                <i class="fa-solid fa-rocket text-lg"></i>
+              </div>
+              <div class="flex items-center gap-3">
+                <button onclick="openProjectModal(0)" class="text-xs font-mono text-neonCyan hover:underline">Details</button>
+                <a href="https://github.com/khushul06" target="_blank" rel="noopener noreferrer" aria-label="GitHub Repo" class="text-slate-400 hover:text-white text-lg transition">
+                  <i class="fa-brands fa-github"></i>
+                </a>
+              </div>
+            </div>
+            <h3 class="font-display font-bold text-xl text-white mb-2">Personal Life OS &amp; Productivity Hub</h3>
+            <p class="text-slate-300 text-sm leading-relaxed mb-5">
+              An all-in-one HTML/Android personal dashboard combining a Pomodoro study timer, daily yoga timer with audio cues, expense tracker, and exam task board with local JSON backup support.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-3 border-t border-white/10 font-mono text-xs text-neonCyan">
+            <span class="px-2.5 py-1 rounded bg-neonCyan/10">HTML5 / JS</span>
+            <span class="px-2.5 py-1 rounded bg-neonCyan/10">Android APK</span>
+            <span class="px-2.5 py-1 rounded bg-neonCyan/10">Web Audio API</span>
+            <span class="px-2.5 py-1 rounded bg-neonCyan/10">JSON Storage</span>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="project-card glass-card glass-card-purple rounded-2xl p-6 flex flex-col justify-between" data-category="dbms">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-11 h-11 rounded-xl bg-neonPurple/10 border border-neonPurple/30 flex items-center justify-center text-neonPurple">
+                <i class="fa-solid fa-book-bookmark text-lg"></i>
+              </div>
+              <div class="flex items-center gap-3">
+                <button onclick="openProjectModal(1)" class="text-xs font-mono text-neonPurple hover:underline">Details</button>
+                <a href="https://github.com/khushul06" target="_blank" rel="noopener noreferrer" aria-label="GitHub Repo" class="text-slate-400 hover:text-white text-lg transition">
+                  <i class="fa-brands fa-github"></i>
+                </a>
+              </div>
+            </div>
+            <h3 class="font-display font-bold text-xl text-white mb-2">Library Management System (DBMS)</h3>
+            <p class="text-slate-300 text-sm leading-relaxed mb-5">
+              A structured relational database micro-project engineered to manage book inventory, student borrowing records, availability status, and automated overdue fine calculations.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-3 border-t border-white/10 font-mono text-xs text-purple-300">
+            <span class="px-2.5 py-1 rounded bg-neonPurple/10">MySQL / SQL</span>
+            <span class="px-2.5 py-1 rounded bg-neonPurple/10">ER Modeling</span>
+            <span class="px-2.5 py-1 rounded bg-neonPurple/10">Normalization</span>
+            <span class="px-2.5 py-1 rounded bg-neonPurple/10">DBMS</span>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-category="web android">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-11 h-11 rounded-xl bg-neonPink/10 border border-neonPink/30 flex items-center justify-center text-neonPink">
+                <i class="fa-solid fa-utensils text-lg"></i>
+              </div>
+              <div class="flex items-center gap-3">
+                <button onclick="openProjectModal(2)" class="text-xs font-mono text-neonPink hover:underline">Details</button>
+                <a href="https://github.com/khushul06" target="_blank" rel="noopener noreferrer" aria-label="GitHub Repo" class="text-slate-400 hover:text-white text-lg transition">
+                  <i class="fa-brands fa-github"></i>
+                </a>
+              </div>
+            </div>
+            <h3 class="font-display font-bold text-xl text-white mb-2">Kushal's Food Journal</h3>
+            <p class="text-slate-300 text-sm leading-relaxed mb-5">
+              A timestamped digital meal-logging web application designed for tracking daily nutrition, calorie notes, and visual food photography logs in a sleek mobile-first feed.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-3 border-t border-white/10 font-mono text-xs text-pink-300">
+            <span class="px-2.5 py-1 rounded bg-neonPink/10">HTML5 / CSS3</span>
+            <span class="px-2.5 py-1 rounded bg-neonPink/10">JavaScript</span>
+            <span class="px-2.5 py-1 rounded bg-neonPink/10">Local Storage</span>
+            <span class="px-2.5 py-1 rounded bg-neonPink/10">Responsive UI</span>
+          </div>
+        </article>
+
+        <!-- Project 4 -->
+        <article class="project-card glass-card glass-card-purple rounded-2xl p-6 flex flex-col justify-between" data-category="web">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-11 h-11 rounded-xl bg-neonCyan/10 border border-neonCyan/30 flex items-center justify-center text-neonCyan">
+                <i class="fa-solid fa-users-gear text-lg"></i>
+              </div>
+              <div class="flex items-center gap-3">
+                <button onclick="openProjectModal(3)" class="text-xs font-mono text-neonCyan hover:underline">Details</button>
+                <a href="https://github.com/khushul06" target="_blank" rel="noopener noreferrer" aria-label="GitHub Repo" class="text-slate-400 hover:text-white text-lg transition">
+                  <i class="fa-brands fa-github"></i>
+                </a>
+              </div>
+            </div>
+            <h3 class="font-display font-bold text-xl text-white mb-2">Student Management System</h3>
+            <p class="text-slate-300 text-sm leading-relaxed mb-5">
+              A responsive React single-page web application featuring student registration, session authentication, profile editing, and clean client-side route navigation.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-3 border-t border-white/10 font-mono text-xs text-neonCyan">
+            <span class="px-2.5 py-1 rounded bg-neonCyan/10">React</span>
+            <span class="px-2.5 py-1 rounded bg-neonCyan/10">React Router</span>
+            <span class="px-2.5 py-1 rounded bg-neonCyan/10">Tailwind CSS</span>
+            <span class="px-2.5 py-1 rounded bg-neonCyan/10">Auth Flow</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 5. EXPERIENCE & MILESTONES TIMELINE -->
+    <section id="journey" class="py-16 border-t border-white/10 reveal">
+      <div class="flex items-center gap-3 mb-10">
+        <span class="font-mono text-neonCyan text-sm">04.</span>
+        <h2 class="font-display font-bold text-2xl sm:text-3xl text-white">Education &amp; Milestones</h2>
+        <div class="h-[1px] flex-1 bg-gradient-to-r from-neonPurple/40 to-transparent"></div>
+      </div>
+
+      <div class="relative border-l-2 border-neonCyan/30 ml-3 sm:ml-6 space-y-8 pl-6 sm:pl-8">
+
+        <!-- Milestone 1 -->
+        <div class="relative">
+          <span class="absolute -left-[33px] sm:-left-[41px] top-1.5 w-4 h-4 rounded-full bg-neonCyan shadow-neon-cyan border-2 border-void"></span>
+          <div class="glass-card rounded-2xl p-5 sm:p-6">
+            <span class="inline-block font-mono text-xs text-neonCyan bg-neonCyan/10 px-2.5 py-1 rounded mb-2">Dec 2026</span>
+            <h3 class="font-display font-bold text-lg text-white">Active Hackathon Participant &amp; Builder</h3>
+            <p class="text-xs font-mono text-slate-400 mb-2">Hyderabad Tech Circuit</p>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Collaborating on rapid prototypes, web apps, and practical problem statements across inter-collegiate hackathons in Hyderabad.
+            </p>
+          </div>
+        </div>
+
+        <!-- Milestone 2 -->
+        <div class="relative">
+          <span class="absolute -left-[33px] sm:-left-[41px] top-1.5 w-4 h-4 rounded-full bg-neonPurple shadow-neon-purple border-2 border-void"></span>
+          <div class="glass-card glass-card-purple rounded-2xl p-5 sm:p-6">
+            <span class="inline-block font-mono text-xs text-purple-300 bg-neonPurple/15 px-2.5 py-1 rounded mb-2">Nov 2026</span>
+            <h3 class="font-display font-bold text-lg text-white">Completed DBMS Micro-Project &amp; Core 2-1 CSE Curriculum</h3>
+            <p class="text-xs font-mono text-slate-400 mb-2">St. Martin's Engineering College (JNTUH R25)</p>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Designed and implemented a full Library Management System database schema alongside core coursework in Data Structures, Operating Systems, and Computer Networks.
+            </p>
+          </div>
+        </div>
+
+        <!-- Milestone 3 -->
+        <div class="relative">
+          <span class="absolute -left-[33px] sm:-left-[41px] top-1.5 w-4 h-4 rounded-full bg-neonPink shadow-neon-pink border-2 border-void"></span>
+          <div class="glass-card rounded-2xl p-5 sm:p-6">
+            <span class="inline-block font-mono text-xs text-pink-300 bg-neonPink/15 px-2.5 py-1 rounded mb-2">Aug 2026</span>
+            <h3 class="font-display font-bold text-lg text-white">First College Hackathon</h3>
+            <p class="text-xs font-mono text-slate-400 mb-2">St. Martin's Engineering College, Kompally</p>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Participated in my first campus hackathon, gaining hands-on experience in rapid ideation, UI prototyping, and pitching working solutions under tight deadlines.
+            </p>
+          </div>
+        </div>
+
+        <!-- Milestone 4 -->
+        <div class="relative">
+          <span class="absolute -left-[33px] sm:-left-[41px] top-1.5 w-4 h-4 rounded-full bg-slate-400 border-2 border-void"></span>
+          <div class="glass-card rounded-2xl p-5 sm:p-6">
+            <span class="inline-block font-mono text-xs text-slate-300 bg-white/10 px-2.5 py-1 rounded mb-2">Aug 2025</span>
+            <h3 class="font-display font-bold text-lg text-white">Started B.Tech in Computer Science &amp; Engineering</h3>
+            <p class="text-xs font-mono text-slate-400 mb-2">St. Martin's Engineering College, Hyderabad (2025–2029)</p>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Began my undergraduate engineering journey, building a strong programming foundation in C, Python, Java, and modern web technologies.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 6. CONTACT SECTION -->
+    <section id="contact" class="py-16 border-t border-white/10 reveal">
+      <div class="flex items-center gap-3 mb-8">
+        <span class="font-mono text-neonCyan text-sm">05.</span>
+        <h2 class="font-display font-bold text-2xl sm:text-3xl text-white">Let's Connect &amp; Build</h2>
+        <div class="h-[1px] flex-1 bg-gradient-to-r from-neonCyan/40 to-transparent"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
+        <!-- Left Social & Direct Info -->
+        <div class="lg:col-span-2 space-y-5">
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+            Looking for a motivated CSE student for an internship, hackathon team, or web/Android project? Drop a message or connect with me directly!
+          </p>
+
+          <!-- Social Cards -->
+          <div class="space-y-3">
+            <a href="https://github.com/khushul06" target="_blank" rel="noopener noreferrer" class="glass-card rounded-xl p-4 flex items-center justify-between group">
+              <div class="flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center text-white group-hover:text-neonCyan transition">
+                  <i class="fa-brands fa-github text-xl"></i>
+                </div>
+                <div>
+                  <p class="font-display font-semibold text-white text-sm">GitHub</p>
+                  <p class="font-mono text-xs text-slate-400">@khushul06</p>
+                </div>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400 group-hover:text-neonCyan transition"></i>
+            </a>
+
+            <a href="https://www.linkedin.com/in/khushul-kumar-046a6b37b?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" class="glass-card glass-card-purple rounded-xl p-4 flex items-center justify-between group">
+              <div class="flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-lg bg-neonPurple/10 flex items-center justify-center text-neonPurple">
+                  <i class="fa-brands fa-linkedin-in text-xl"></i>
+                </div>
+                <div>
+                  <p class="font-display font-semibold text-white text-sm">LinkedIn</p>
+                  <p class="font-mono text-xs text-slate-400">linkedin.com/in/khushul-kumar-046a6b37b</p>
+                </div>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400 group-hover:text-neonPurple transition"></i>
+            </a>
+
+            <a href="https://www.instagram.com/Khushul_07" target="_blank" rel="noopener noreferrer" class="glass-card rounded-xl p-4 flex items-center justify-between group hover:border-neonPink/50">
+              <div class="flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-lg bg-neonPink/10 flex items-center justify-center text-neonPink">
+                  <i class="fa-brands fa-instagram text-xl"></i>
+                </div>
+                <div>
+                  <p class="font-display font-semibold text-white text-sm">Instagram</p>
+                  <p class="font-mono text-xs text-slate-400">@Khushul_07</p>
+                </div>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400 group-hover:text-neonPink transition"></i>
+            </a>
+
+            <button onclick="copyEmail()" class="w-full glass-card rounded-xl p-4 flex items-center justify-between group text-left">
+              <div class="flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-lg bg-neonCyan/10 flex items-center justify-center text-neonCyan">
+                  <i class="fa-solid fa-envelope text-lg"></i>
+                </div>
+                <div>
+                  <p class="font-display font-semibold text-white text-sm">Email Address</p>
+                  <p id="emailDisplay" class="font-mono text-xs text-neonCyan">khushulkk@gmail.com</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <a href="mailto:khushulkk@gmail.com" onclick="event.stopPropagation()" aria-label="Send Email Directly" class="px-2.5 py-1 rounded bg-neonCyan/15 border border-neonCyan/30 font-mono text-[11px] text-neonCyan hover:bg-neonCyan hover:text-void transition">
+                  Mail
+                </a>
+                <span class="px-2.5 py-1 rounded bg-white/5 font-mono text-[11px] text-slate-300 group-hover:bg-neonCyan group-hover:text-void transition">
+                  Copy
+                </span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Interactive Message Form -->
+        <div class="lg:col-span-3 glass-card rounded-2xl p-6 sm:p-8">
+          <h3 class="font-display font-bold text-lg text-white mb-4">Send a Quick Message</h3>
+          <form id="contactForm" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block font-mono text-xs text-slate-400 mb-1.5">Your Name</label>
+                <input type="text" id="senderName" required placeholder="e.g., Recruiter / Teammate" class="w-full px-4 py-2.5 rounded-xl bg-void/80 border border-white/10 focus:border-neonCyan focus:outline-none text-sm text-white placeholder-slate-500" />
+              </div>
+              <div>
+                <label class="block font-mono text-xs text-slate-400 mb-1.5">Your Email</label>
+                <input type="email" id="senderEmail" required placeholder="you@domain.com" class="w-full px-4 py-2.5 rounded-xl bg-void/80 border border-white/10 focus:border-neonCyan focus:outline-none text-sm text-white placeholder-slate-500" />
+              </div>
+            </div>
+            <div>
+              <label class="block font-mono text-xs text-slate-400 mb-1.5">Topic</label>
+              <select id="senderTopic" class="w-full px-4 py-2.5 rounded-xl bg-void/80 border border-white/10 focus:border-neonCyan focus:outline-none text-sm text-white">
+                <option value="Hackathon Collaboration">Hackathon Collaboration</option>
+                <option value="Internship Opportunity">Internship Opportunity</option>
+                <option value="Project Feedback">Project Feedback</option>
+                <option value="Just Saying Hi">Just Saying Hi 👋</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-mono text-xs text-slate-400 mb-1.5">Message</label>
+              <textarea id="senderMessage" rows="3" required placeholder="Hey Kushal! Let's team up for the upcoming hackathon..." class="w-full px-4 py-2.5 rounded-xl bg-void/80 border border-white/10 focus:border-neonCyan focus:outline-none text-sm text-white placeholder-slate-500"></textarea>
+            </div>
+            <button type="submit" class="w-full py-3 rounded-xl font-display font-semibold text-void bg-neonCyan hover:bg-white transition shadow-neon-cyan flex items-center justify-center gap-2">
+              <i class="fa-solid fa-paper-plane"></i>
+              <span>Preview &amp; Send Message</span>
+            </button>
+          </form>
+
+          <!-- Confirmation Preview Box -->
+          <div id="formPreviewBox" class="hidden mt-5 p-4 rounded-xl bg-neonCyan/10 border border-neonCyan/40 text-xs font-mono text-slate-200 space-y-1.5">
+            <div class="flex items-center justify-between text-neonCyan font-semibold">
+              <span>✓ Message Ready!</span>
+              <button onclick="document.getElementById('formPreviewBox').classList.add('hidden')" class="text-slate-400 hover:text-white">&times;</button>
+            </div>
+            <p id="previewSummary" class="text-slate-300 leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/10 bg-void/90 py-8 mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-400">
+      <p>Built by <span class="text-white">K. Khushul Kumar</span> &bull; Hosted on <span class="text-neonCyan">GitHub Pages</span></p>
+      <div class="flex flex-wrap items-center justify-center gap-5">
+        <a href="mailto:khushulkk@gmail.com" class="hover:text-neonCyan transition">khushulkk@gmail.com</a>
+        <a href="https://github.com/khushul06" target="_blank" rel="noopener noreferrer" class="hover:text-neonCyan transition">github.com/khushul06</a>
+        <a href="https://www.linkedin.com/in/khushul-kumar-046a6b37b?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" class="hover:text-neonPurple transition">LinkedIn</a>
+        <a href="https://www.instagram.com/Khushul_07" target="_blank" rel="noopener noreferrer" class="hover:text-neonPink transition">@Khushul_07</a>
+        <a href="#top" class="hover:text-neonCyan transition">Back to Top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PROJECT DETAILS MODAL -->
+  <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="glass-card rounded-2xl max-w-lg w-full p-6 sm:p-7 border border-neonCyan/40 shadow-neon-cyan relative">
+      <button onclick="closeProjectModal()" aria-label="Close Modal" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-white/5 hover:bg-white/15 flex items-center justify-center text-slate-300 hover:text-white">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <span id="modalBadge" class="inline-block font-mono text-xs px-2.5 py-1 rounded bg-neonCyan/15 text-neonCyan mb-3">Project Spotlight</span>
+      <h3 id="modalTitle" class="font-display font-bold text-2xl text-white mb-3">Project Title</h3>
+      <p id="modalDesc" class="text-sm text-slate-300 leading-relaxed mb-4"></p>
+      <div class="mb-5">
+        <h4 class="font-mono text-xs text-slate-400 uppercase tracking-wider mb-2">Key Highlights</h4>
+        <ul id="modalHighlights" class="space-y-1.5 text-sm text-slate-200 list-disc list-inside"></ul>
+      </div>
+      <div id="modalTags" class="flex flex-wrap gap-2 mb-6 font-mono text-xs"></div>
+      <div class="flex gap-3">
+        <a href="https://github.com/khushul06" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 rounded-xl bg-neonCyan text-void font-display font-semibold text-sm text-center hover:bg-white transition">
+          <i class="fa-brands fa-github mr-1.5"></i> View on GitHub
+        </a>
+        <button onclick="closeProjectModal()" class="px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm text-slate-300 hover:text-white">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESUME PREVIEW MODAL -->
+  <div id="resumeModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="glass-card rounded-2xl max-w-2xl w-full p-6 sm:p-8 border border-neonPurple/40 shadow-neon-purple relative max-h-[90vh] overflow-y-auto">
+      <button onclick="closeResumeModal()" aria-label="Close Resume" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-white/5 hover:bg-white/15 flex items-center justify-center text-slate-300 hover:text-white">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="border-b border-white/10 pb-4 mb-5">
+        <h3 class="font-display font-bold text-2xl text-white">K. Khushul Kumar</h3>
+        <p class="font-mono text-xs text-neonCyan mt-1">B.Tech CSE (2nd Year) &bull; St. Martin's Engineering College, Hyderabad</p>
+        <p class="font-mono text-xs text-slate-400 mt-1">
+          Email: <a href="mailto:khushulkk@gmail.com" class="text-slate-200 hover:text-neonCyan">khushulkk@gmail.com</a> &bull; 
+          GitHub: <a href="https://github.com/khushul06" target="_blank" rel="noopener noreferrer" class="text-slate-200 hover:text-neonCyan">github.com/khushul06</a> &bull; 
+          LinkedIn: <a href="https://www.linkedin.com/in/khushul-kumar-046a6b37b?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" class="text-slate-200 hover:text-neonPurple">linkedin.com/in/khushul-kumar-046a6b37b</a> &bull; 
+          Instagram: <a href="https://www.instagram.com/Khushul_07" target="_blank" rel="noopener noreferrer" class="text-slate-200 hover:text-neonPink">@Khushul_07</a>
+        </p>
+      </div>
+
+      <div class="space-y-4 text-sm text-slate-300">
+        <div>
+          <h4 class="font-mono text-xs text-neonPurple uppercase tracking-wider mb-1">Education</h4>
+          <p class="text-white font-medium">B.Tech in Computer Science &amp; Engineering (2025 – 2029)</p>
+          <p class="text-xs text-slate-400">St. Martin's Engineering College, Kompally, Hyderabad (JNTUH R25)</p>
+        </div>
+
+        <div>
+          <h4 class="font-mono text-xs text-neonPurple uppercase tracking-wider mb-1">Technical Skills</h4>
+          <p><strong class="text-white">Languages:</strong> C, Java, Python, JavaScript, SQL, R</p>
+          <p><strong class="text-white">Web &amp; Mobile:</strong> HTML5, CSS3, React, Tailwind CSS, Android APK Packaging</p>
+          <p><strong class="text-white">Tools &amp; Core:</strong> MySQL/DBMS, Git &amp; GitHub, Power BI, OS, Computer Networks</p>
+        </div>
+
+        <div>
+          <h4 class="font-mono text-xs text-neonPurple uppercase tracking-wider mb-1">Key Projects</h4>
+          <ul class="list-disc list-inside space-y-1 text-xs sm:text-sm">
+            <li><strong class="text-white">Personal Life OS &amp; Productivity Hub:</strong> Pomodoro, Yoga audio timer, expense &amp; exam tracker packaged for Android.</li>
+            <li><strong class="text-white">Library Management System (DBMS):</strong> Relational SQL schema for inventory, borrowing &amp; automated fines.</li>
+            <li><strong class="text-white">Kushal's Food Journal:</strong> Timestamped digital nutrition &amp; meal-logging web app.</li>
+            <li><strong class="text-white">Student Management System:</strong> React SPA with authentication, routing &amp; student profiles.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-6 pt-4 border-t border-white/10 flex flex-wrap gap-3">
+        <button onclick="window.print()" class="px-5 py-2.5 rounded-xl bg-neonCyan text-void font-display font-semibold text-xs sm:text-sm hover:bg-white transition flex items-center gap-2">
+          <i class="fa-solid fa-print"></i> Print / Save as PDF
+        </button>
+        <button onclick="closeResumeModal()" class="px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs sm:text-sm text-slate-300 hover:text-white">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="px-4 py-3 rounded-xl bg-surface border border-neonCyan/60 shadow-neon-cyan flex items-center gap-2.5 text-xs font-mono text-white">
+      <i class="fa-solid fa-circle-check text-neonCyan text-sm"></i>
+      <span id="toastMsg">Copied to clipboard!</span>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT INTERACTIVITY -->
+  <script>
+    // 1. Typing Effect in Hero
+    const roles = [
+      "2nd-Year B.Tech CSE Student",
+      "Web & Android App Builder",
+      "Hackathon Enthusiast",
+      "Exploring ML & Data Visualization"
+    ];
+    let roleIdx = 0;
+    let charIdx = 0;
+    let isDeleting = false;
+    const typingEl = document.getElementById("typingText");
+
+    function typeLoop() {
+      const current = roles[roleIdx];
+      if (!isDeleting) {
+        typingEl.textContent = current.substring(0, charIdx + 1);
+        charIdx++;
+        if (charIdx === current.length) {
+          isDeleting = true;
+          setTimeout(typeLoop, 1700);
+          return;
+        }
+      } else {
+        typingEl.textContent = current.substring(0, charIdx - 1);
+        charIdx--;
+        if (charIdx === 0) {
+          isDeleting = false;
+          roleIdx = (roleIdx + 1) % roles.length;
+        }
+      }
+      setTimeout(typeLoop, isDeleting ? 40 : 75);
+    }
+    typeLoop();
+
+    // 2. Mobile Navigation Toggle
+    const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+    mobileMenuBtn.addEventListener("click", () => {
+      mobileMenu.classList.toggle("hidden");
+    });
+
+    // Close mobile menu when clicking a link
+    mobileMenu.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => mobileMenu.classList.add("hidden"));
+    });
+
+    // 3. Project Category Filtering
+    function filterProjects(category) {
+      const cards = document.querySelectorAll(".project-card");
+      const buttons = document.querySelectorAll(".filter-btn");
+
+      buttons.forEach(btn => {
+        if (btn.dataset.filter === category) {
+          btn.className = "filter-btn active px-3 py-1.5 rounded-lg bg-neonCyan text-void font-semibold transition";
+        } else {
+          btn.className = "filter-btn px-3 py-1.5 rounded-lg bg-white/5 text-slate-300 hover:text-white border border-white/10 transition";
+        }
+      });
+
+      cards.forEach(card => {
+        const categories = card.dataset.category;
+        if (category === "all" || categories.includes(category)) {
+          card.style.display = "flex";
+        } else {
+          card.style.display = "none";
+        }
+      });
+    }
+
+    // 4. Project Details Modal Data & Controls
+    const projectDetails = [
+      {
+        badge: "HTML5 • Android APK",
+        title: "Personal Life OS & Productivity Hub",
+        desc: "Designed as an offline-first personal command center that runs smoothly both in desktop browsers and as a packaged Android APK.",
+        highlights: [
+          "Integrated Pomodoro study timer & daily yoga timer with synthesized audio alerts",
+          "Built-in expense tracker and exam preparation Kanban/task board",
+          "Export & import full workspace state via local JSON backups"
+        ],
+        tags: ["HTML5", "JavaScript", "Web Audio API", "Android APK", "JSON"]
+      },
+      {
+        badge: "Database Systems • SQL",
+        title: "Library Management System (DBMS)",
+        desc: "A normalized relational database micro-project created for 2nd-year DBMS coursework to eliminate manual library ledger tracking.",
+        highlights: [
+          "Normalized 3NF schema separating Books, Students, Issues, and Fines",
+          "Automated overdue fine calculation queries and availability triggers",
+          "Clean Entity-Relationship (ER) modeling and relational integrity constraints"
+        ],
+        tags: ["MySQL", "SQL Queries", "ER Diagram", "3NF Normalization"]
+      },
+      {
+        badge: "Web App • Mobile-First",
+        title: "Kushal's Food Journal",
+        desc: "A fast, visual digital meal-logging app created to track daily meals, nutrition notes, and timestamped food snapshots.",
+        highlights: [
+          "Automatic date & timestamp tagging for every logged meal entry",
+          "Client-side image preview and persistent browser storage",
+          "Clean dark/light friendly card layout optimized for quick mobile logging"
+        ],
+        tags: ["HTML5", "CSS3", "JavaScript", "LocalStorage"]
+      },
+      {
+        badge: "Frontend • React SPA",
+        title: "Student Management System",
+        desc: "A modern React web application built to streamline student onboarding, authentication, and academic profile management.",
+        highlights: [
+          "Multi-page navigation powered by React Router",
+          "Registration & login authentication flow with protected dashboard views",
+          "Responsive Tailwind CSS components for seamless mobile and desktop access"
+        ],
+        tags: ["React", "React Router", "Tailwind CSS", "JavaScript"]
+      }
+    ];
+
+    function openProjectModal(index) {
+      const p = projectDetails[index];
+      document.getElementById("modalBadge").textContent = p.badge;
+      document.getElementById("modalTitle").textContent = p.title;
+      document.getElementById("modalDesc").textContent = p.desc;
+
+      const listEl = document.getElementById("modalHighlights");
+      listEl.innerHTML = p.highlights.map(item => `<li>${item}</li>`).join("");
+
+      const tagsEl = document.getElementById("modalTags");
+      tagsEl.innerHTML = p.tags.map(t => `<span class="px-2.5 py-1 rounded bg-neonCyan/10 text-neonCyan border border-neonCyan/30">${t}</span>`).join("");
+
+      const modal = document.getElementById("projectModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById("projectModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    // 5. Resume Modal Controls
+    function openResumeModal() {
+      const modal = document.getElementById("resumeModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeResumeModal() {
+      const modal = document.getElementById("resumeModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    // Close modals when clicking backdrop
+    window.addEventListener("click", (e) => {
+      if (e.target.id === "projectModal") closeProjectModal();
+      if (e.target.id === "resumeModal") closeResumeModal();
+    });
+
+    // 6. Copy Email with Fallback & Toast
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toastMsg").textContent = message;
+      toast.classList.remove("translate-y-20", "opacity-0");
+      setTimeout(() => {
+        toast.classList.add("translate-y-20", "opacity-0");
+      }, 2800);
+    }
+
+    function copyEmail() {
+      const email = document.getElementById("emailDisplay").textContent.trim();
+      const tempInput = document.createElement("textarea");
+      tempInput.value = email;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand("copy");
+        showToast(`Copied: ${email}`);
+      } catch (err) {
+        showToast("Email: " + email);
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // 7. Interactive Contact Form Preview
+    document.getElementById("contactForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("senderName").value.trim();
+      const email = document.getElementById("senderEmail").value.trim();
+      const topic = document.getElementById("senderTopic").value;
+      const msg = document.getElementById("senderMessage").value.trim();
+
+      const summary = `From: ${name} (${email}) | Topic: ${topic} — "${msg}"`;
+      document.getElementById("previewSummary").textContent = summary;
+      document.getElementById("formPreviewBox").classList.remove("hidden");
+      showToast("Message preview generated!");
+      this.reset();
+    });
+
+    // 8. Smooth Scroll Reveal Observer
+    const revealElements = document.querySelectorAll(".reveal");
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("active");
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+  </script>
+</body>
+</html>
